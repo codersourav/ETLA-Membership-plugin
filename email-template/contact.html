@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Email Verification</title>
+    <style>
+        /* Basic Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        table {
+            border-spacing: 0;
+            width: 100%;
+        }
+        td {
+            padding: 0;
+        }
+        img {
+            border: 0;
+        }
+        .wrapper {
+            width: 100%;
+            table-layout: fixed;
+            background-color: #f4f4f4;
+            padding-bottom: 40px;
+        }
+        .main {
+            background-color: #ffffff;
+            margin: 0 auto;
+            max-width: 100%;
+            border-spacing: 0;
+            color: #333333;
+        }
+        /* Responsiveness */
+        @media screen and (max-width: 600px) {
+            .three-columns {
+                display: block !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <center class="wrapper">
+        <table class="main" width="100%">
+            <!-- LOGO SECTION -->
+            <tr>
+                <td style="padding: 20px; text-align: center; background-color: #244E7A;">
+                    <a href="https://etla-trade.eu/" style="text-decoration: none;">
+                        <img src="https://etla-trade.eu/wp-content/uploads/2026/03/logo_mail_template.png" width="150" alt="{{site_name}}" style="color: #ffffff; font-size: 20px;">
+                    </a>
+                </td>
+            </tr>
+            
+            <!-- CONTENT SECTION -->
+            <tr style="background-color:#F5F2F0">
+                <td style="padding: 40px 20px;">
+                    <table width="100%">
+                        <tr>
+                            <td style="font-size: 24px; font-weight: bold; padding-bottom: 20px; text-align: center;">
+                              New Contact Request from {{first_name}}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="font-size: 16px; line-height: 24px; text-align: center;">
+                                <p>Hello Admin,</p>
+                                <p>A new message has been submitted through the contact form on the member dashboard.
+                                </p>
+                                <p>
+                                  <strong>Name: </strong> {{first_name}} <br/>
+                                  <strong>Email Id: </strong> {{email_id}} <br/>
+                                  <strong>Message: </strong> <br/>
+                                  {{body}}
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                          <td style="font-size: 16px; line-height: 24px; text-align: center; padding-bottom: 30px;">
+                              <p>Thanks & regards,<br/>
+                                {{site_name}}</p>
+                          </td>
+                      </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- FOOTER -->
+            <tr>
+                <td style="padding: 30px; text-align: center; background-color: #244E7A; color: #ffffff; font-size: 14px;">
+                    <p style="margin: 0 0 10px;">
+                      <a href="https://etla-trade.eu/" style="color: #ffffff; text-decoration: none; font-size: large; font-weight: bold;">The European Trade Lawyers Association</a></p>
+                    <p style="margin: 0 0 10px;">
+                        <a href="https://etla-trade.eu/privacy-statement/" target="_blank" style="color: #ffffff; text-decoration: underline;">Privacy Statement</a>
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </center>
+</body>
+</html>
