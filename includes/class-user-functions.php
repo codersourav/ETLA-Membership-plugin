@@ -72,19 +72,25 @@ class Membership_Users {
 	}
 
     function handle_vote() {
+        if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( $_POST['nonce'], 'etla_member_nonce' ) ) {
+            wp_send_json_error('Invalid nonce');
+        }
+
         $post_id = intval($_POST['post_id']);
-        $type = $_POST['type'];
-    
-        if ($type == 'agree') {
+        $type = sanitize_key($_POST['type']);
+
+        if ( ! in_array($type, ['agree', 'disagree'], true) ) {
+            wp_send_json_error('Invalid vote type');
+        }
+
+        if ($type === 'agree') {
             $count = (int) get_post_meta($post_id, 'agree_count', true);
             update_post_meta($post_id, 'agree_count', $count + 1);
-        }
-    
-        if ($type == 'disagree') {
+        } else {
             $count = (int) get_post_meta($post_id, 'disagree_count', true);
             update_post_meta($post_id, 'disagree_count', $count + 1);
         }
-    
+
         wp_send_json_success();
     }
 
@@ -524,9 +530,9 @@ Your profile is now activated. Please login and start posting', 20);
 
 
             $current_user = wp_get_current_user();
-            $post_title = $_POST['post_title'];
-            $post_content = $_POST['content'];
-            $post_content_id = $_POST['member_categories'];
+            $post_title = sanitize_text_field($_POST['post_title']);
+            $post_content = wp_kses_post($_POST['content']);
+            $post_content_id = absint($_POST['member_categories']);
 
             if ( $post_title ) {
                 // Define the new post details
@@ -570,17 +576,17 @@ Your profile is now activated. Please login and start posting', 20);
         $event_attendee_tbl = $wpdb->prefix . 'etla_event_attendees';
 		
 		if(isset($_GET['event_response']) && ($_GET['event_response'] == 1)){
-			
+            $attendee_id = absint($_GET['attendeeId']);
+            $token = sanitize_text_field($_GET['token']);
+
 			$wpdb->update(
                 $event_attendee_tbl,
-                array(
-                    'email_response' => 1
-                ),
-                array(
-                    'id' => $_GET['attendeeId'],
-                )
+                array( 'email_response' => 1 ),
+                array( 'id' => $attendee_id ),
+                array( '%d' ),
+                array( '%d' )
             );
-			
+
             // The SQL query with a JOIN clause
             $eventquerystr = $wpdb->prepare(
                 "SELECT e.id, e.event_name, e.event_description, e.event_date, e.event_type
@@ -588,8 +594,8 @@ Your profile is now activated. Please login and start posting', 20);
                 INNER JOIN {$event_attendee_tbl} AS ea ON e.id = ea.event_id
                 WHERE ea.id = %d
                 AND e.event_joining_link = %s",
-                $_GET['attendeeId'],
-                $_GET['token']
+                $attendee_id,
+                $token
             );
 
             // Execute the query and get results as an array of objects
@@ -691,7 +697,17 @@ Your profile is now activated. Please login and start posting', 20);
     }
 
     public function handle_delete_content(){
-        wp_delete_post( $_POST['contentId'], true);
+        if ( ! isset($_POST['nonce']) || ! wp_verify_nonce( $_POST['nonce'], 'etla_member_nonce' ) ) {
+            wp_send_json_error('Invalid nonce');
+        }
+
+        $post_id = absint($_POST['contentId']);
+        $post = get_post($post_id);
+
+        if ( $post && (int) $post->post_author === get_current_user_id() ) {
+            wp_delete_post( $post_id, true );
+        }
+
         exit();
     }
 
@@ -718,8 +734,8 @@ Your profile is now activated. Please login and start posting', 20);
 
         if ( isset($_POST['etla_add_contact_nonce']) && wp_verify_nonce( $_POST['etla_add_contact_nonce'], 'etla_add_contact_submit' ) ) {
            
-            $subject = $_POST['subject'];
-            $body = $_POST['message'];
+            $subject = sanitize_text_field($_POST['subject']);
+            $body = wp_kses_post($_POST['message']);
 
             $mail_instance = new Mail();
             $mail_sent = $mail_instance->etla_admin_contact($subject,$body);

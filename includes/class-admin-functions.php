@@ -106,38 +106,43 @@ class Membership_Admin {
         $event_meta_tbl = $wpdb->prefix . 'etla_event_meta';
         $event_attendee_tbl = $wpdb->prefix . 'etla_event_attendees';
 
-        $where = 'WHERE 1 ';
         if(isset($_GET['eventdetail'])){
-            $where .= ' AND e.id = '.$_GET['eventdetail'];
+            $eventdetail_id = absint($_GET['eventdetail']);
+            $eventquerystr = $wpdb->prepare(
+                "SELECT e.id, e.event_name, e.event_description, e.event_date, e.event_type
+                FROM {$event_main_tbl} AS e WHERE e.id = %d",
+                $eventdetail_id
+            );
+        } else {
+            $eventquerystr = "SELECT e.id, e.event_name, e.event_description, e.event_date, e.event_type
+                FROM {$event_main_tbl} AS e WHERE 1";
         }
-        // The SQL query with a JOIN clause
-        $eventquerystr = "SELECT e.id, e.event_name, e.event_description, e.event_date, e.event_type
-            FROM {$event_main_tbl} AS e ".$where;
-
-        // Execute the query and get results as an array of objects
-        
 
         if(isset($_GET['eventdetail'])){
             $event = $wpdb->get_row($eventquerystr, OBJECT);
 
-            $eventmetaquerystr = "SELECT *
-            FROM {$event_meta_tbl} AS em WHERE event_id = ".$event->id;
-
-            $eventmeta = $wpdb->get_results($eventmetaquerystr, OBJECT);
+            $eventmeta = $wpdb->get_results(
+                $wpdb->prepare( "SELECT * FROM {$event_meta_tbl} AS em WHERE event_id = %d", $event->id ),
+                OBJECT
+            );
 
         }elseif(isset($_GET['eventattaendees'])){
             $event = $wpdb->get_row($eventquerystr, OBJECT);
 
-            $eventattendeesquerystr = "SELECT *
-            FROM {$event_attendee_tbl} AS em WHERE event_id = ".$event->id;
-
-            $eventattendees = $wpdb->get_results($eventattendeesquerystr, OBJECT);
+            $eventattendees = $wpdb->get_results(
+                $wpdb->prepare( "SELECT * FROM {$event_attendee_tbl} AS em WHERE event_id = %d", $event->id ),
+                OBJECT
+            );
 
         }elseif(isset($_GET['eventatdelete'])){
-            $eventmetaquerystr = "SELECT `event_value`
-            FROM {$event_meta_tbl} AS em WHERE event_id = ".$_GET['eventatdelete']." AND event_option = 'event_public_id'";
-
-            $eventmeta = $wpdb->get_row($eventmetaquerystr, OBJECT);
+            $eventatdelete_id = absint($_GET['eventatdelete']);
+            $eventmeta = $wpdb->get_row(
+                $wpdb->prepare(
+                    "SELECT `event_value` FROM {$event_meta_tbl} AS em WHERE event_id = %d AND event_option = 'event_public_id'",
+                    $eventatdelete_id
+                ),
+                OBJECT
+            );
 
             if ( get_post_status( $eventmeta->event_value ) !== 'trash' ) {
                 wp_trash_post( $eventmeta->event_value );
@@ -180,7 +185,7 @@ class Membership_Admin {
             }
 
             if(isset($_POST['publicaccess'])){
-                update_option('etla_publicaccess', $_POST['publicaccess']);
+                update_option('etla_publicaccess', absint($_POST['publicaccess']));
             }else{
                 update_option('etla_publicaccess', 0);
             }
@@ -198,17 +203,17 @@ class Membership_Admin {
             $event_attendee_tbl = $wpdb->prefix . 'etla_event_attendees';
 
             $current_user = wp_get_current_user();
-            $title = $_POST['event_title'];
-            $description = $_POST['event_desc'];
-            $event_date = $_POST['eventdatetime'];
+            $title = sanitize_text_field($_POST['event_title']);
+            $description = wp_kses_post($_POST['event_desc']);
+            $event_date = sanitize_text_field($_POST['eventdatetime']);
             $eventdatetime = str_replace('T', ' ', $event_date) . ':00';
-            $event_type = $_POST['eventtype'];
-            $event_url = $_POST['eventurl'];
-            $event_address = $_POST['streetaddress'].' '.$_POST['streetaddresstwo'].' '.$_POST['city'].' '.$_POST['state'].' '.$_POST['zip'];
-            $contactperson = $_POST['contactperson'];
-            $contactpersoncontact = $_POST['contactpersoncontact'];
-            $locationmap = $_POST['locationmap'];
-            $addedusers = (isset($_POST['moreattendee'])) ? $_POST['moreattendee'] : [];
+            $event_type = in_array($_POST['eventtype'], ['virtual', 'physical'], true) ? $_POST['eventtype'] : 'virtual';
+            $event_url = esc_url_raw($_POST['eventurl']);
+            $event_address = sanitize_text_field($_POST['streetaddress']).' '.sanitize_text_field($_POST['streetaddresstwo']).' '.sanitize_text_field($_POST['city']).' '.sanitize_text_field($_POST['state']).' '.sanitize_text_field($_POST['zip']);
+            $contactperson = sanitize_text_field($_POST['contactperson']);
+            $contactpersoncontact = sanitize_text_field($_POST['contactpersoncontact']);
+            $locationmap = esc_url_raw($_POST['locationmap']);
+            $addedusers = (isset($_POST['moreattendee']) && is_array($_POST['moreattendee'])) ? array_map('sanitize_email', $_POST['moreattendee']) : [];
 
            $wpdb->insert(
                 $event_main_tbl,
