@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Plugin Overview
 
-**ETLA Membership Pro** (v4.1.3) is a WordPress plugin providing membership management, authentication, content gating, and event management for ETLA (a trade organization). It runs on a live WordPress installation at `/data/html/test_wp/`.
+**ETLA Membership Pro** (v5.1.1) is a WordPress plugin providing membership management, authentication, content gating, and event management for ETLA (a trade organization). It runs on a live WordPress installation at `/data/html/test_wp/`.
 
 There is no build step, no package manager, and no test suite — PHP files are served directly by WordPress.
 
