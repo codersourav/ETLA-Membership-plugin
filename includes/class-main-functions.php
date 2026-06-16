@@ -60,19 +60,19 @@ class Membership_Main {
             'members-admin-datatable-css',
             MEMBERSHIP_URL . 'assets/admin/css/dataTables.css',
             array(),
-            '1.0'
+            MEMBERSHIP_VERSION
         );
         wp_enqueue_style(
             'members-admin-select-css',
             MEMBERSHIP_URL . 'assets/admin/css/select2.min.css',
             array(),
-            '1.0'
+            MEMBERSHIP_VERSION
         );
         wp_enqueue_style(
             'members-admin-css',
             MEMBERSHIP_URL . 'assets/admin/css/membersadmin.css',
             array(),
-            '1.0'
+            MEMBERSHIP_VERSION
         );
 
         // Admin JS
@@ -80,35 +80,35 @@ class Membership_Main {
             'members-admin-datatable-js',
             MEMBERSHIP_URL . 'assets/admin/js/dataTables.js',
             array('jquery'),
-            '1.0',
+            MEMBERSHIP_VERSION,
             true
         );
         wp_enqueue_script(
             'members-admin-select-js',
             MEMBERSHIP_URL . 'assets/admin/js/select2.min.js',
             array('jquery'),
-            '1.0',
+            MEMBERSHIP_VERSION,
             true
         );
         wp_enqueue_script(
-            'etla-validate-js', 
-            MEMBERSHIP_URL . 'assets/admin/js/jquery.validate.min.js', 
-            ['jquery'], 
-            null, 
+            'etla-validate-js',
+            MEMBERSHIP_URL . 'assets/admin/js/jquery.validate.min.js',
+            ['jquery'],
+            MEMBERSHIP_VERSION,
             true
             );
         wp_enqueue_script(
-            'etla-additional-validate-js', 
-            MEMBERSHIP_URL . 'assets/admin/js/additional-methods.min.js', 
-            ['jquery'], 
-            null, 
+            'etla-additional-validate-js',
+            MEMBERSHIP_URL . 'assets/admin/js/additional-methods.min.js',
+            ['jquery'],
+            MEMBERSHIP_VERSION,
             true
         );
         wp_enqueue_script(
             'members-admin-js',
             MEMBERSHIP_URL . 'assets/admin/js/membersadmin.js',
             array('jquery'),
-            '1.0',
+            MEMBERSHIP_VERSION,
             true
         );
 
@@ -116,28 +116,28 @@ class Membership_Main {
 
     public function enqueue_frontend_assets($hook) {
 
-        wp_enqueue_style( 'etla_member_style', 
+        wp_enqueue_style( 'etla_member_style',
                           MEMBERSHIP_URL . 'assets/frontend/css/etlamemberstyle.css',
                           [],
-                          '1.0.1'
+                          MEMBERSHIP_VERSION
                         );
-        
-        wp_enqueue_script('etla-validate-js', 
-                        MEMBERSHIP_URL . 'assets/frontend/js/jquery.validate.min.js', 
-                        ['jquery'], 
-                        null, 
+
+        wp_enqueue_script('etla-validate-js',
+                        MEMBERSHIP_URL . 'assets/frontend/js/jquery.validate.min.js',
+                        ['jquery'],
+                        MEMBERSHIP_VERSION,
                         true
                      );
-        wp_enqueue_script('etla-additional-validate-js', 
-                     MEMBERSHIP_URL . 'assets/frontend/js/additional-methods.min.js', 
-                     ['jquery'], 
-                     null, 
+        wp_enqueue_script('etla-additional-validate-js',
+                     MEMBERSHIP_URL . 'assets/frontend/js/additional-methods.min.js',
+                     ['jquery'],
+                     MEMBERSHIP_VERSION,
                      true
                   );
-        wp_enqueue_script('etla-member-js', 
-                           MEMBERSHIP_URL . 'assets/frontend/js/etlamember.js', 
-                           ['jquery'], 
-                           null, 
+        wp_enqueue_script('etla-member-js',
+                           MEMBERSHIP_URL . 'assets/frontend/js/etlamember.js',
+                           ['jquery'],
+                           MEMBERSHIP_VERSION,
                            true
                         );
 
