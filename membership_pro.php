@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ETLA Membership Pro
  * Description: Membership and authentication for posts, events
- * Version: 4.1.3
+ * Version: 5.1.1
  * Author: Developer SD
  */
 
