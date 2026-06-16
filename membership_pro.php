@@ -12,6 +12,10 @@ if (!defined('ABSPATH')) exit;
 define('MEMBERSHIP_PATH', plugin_dir_path(__FILE__));
 define('MEMBERSHIP_URL', plugin_dir_url(__FILE__));
 
+$_plugin_data = get_file_data(__FILE__, ['Version' => 'Version']);
+define('MEMBERSHIP_VERSION', $_plugin_data['Version']);
+unset($_plugin_data);
+
 // Load classes
 require_once MEMBERSHIP_PATH . 'includes/class-main-functions.php';
 require_once MEMBERSHIP_PATH . 'includes/class-user-functions.php';
